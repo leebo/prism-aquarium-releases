@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071318">
+<title>棱镜鱼缸 · Prism Aquarium｜下载与接线</title>
+<meta name="description" content="把一片像素海放在桌上。下载棱镜鱼缸 Android 应用与 ESP32-S3 固件，查看接线、首次安装与 OTA 升级说明。">
+<link rel="icon" href="./fish.svg">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./site.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+ <symbol id="mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+</svg>
+<header><nav class="wrap">
+<a class="brand" href="#"><img src="fish.svg" alt="">棱镜鱼缸</a>
+<div class="menu"><a href="#downloads">下载中心</a><a href="#wiring">接线指南</a><a href="#faq">常见问题</a></div>
+<a href="https://github.com/leebo/prism-aquarium-releases/releases" class="git">GitHub <span>↗</span></a>
+</nav></header>
+<main>
+<div class="sea">
+<section class="wrap hero">
+ <div class="intro">
+  <div class="eyebrow"><i></i> PRISM AQUARIUM <b>/</b> ESP32-S3</div>
+  <h1>把一片海，<br>放在<span>桌上。</span></h1>
+  <p>一块小屏，一枚棱镜，和一群有自己性格的像素鱼。<br class="wide">在手机上画一条鱼，放进缸里，倾斜手机撒下鱼粮。</p>
+  <div class="actions"><a class="button" href="#downloads"><svg><use href="#download-icon"/></svg>下载应用与固件</a><a href="#wiring">查看接线 <svg><use href="#arrow"/></svg></a></div>
+ </div>
+ <div class="exhibit">
+  <div class="grid"></div><div class="ripple"></div>
+  <div class="cube">
+   <div class="glass"><div id="tank"><img id="scene" src="./aquarium-shiny.gif" alt="真实像素鱼缸动画，霓虹灯鱼、小丑鱼和气泡在水中游动"></div></div>
+   <div class="base"><i></i><span>PRISM</span><b></b></div>
+  </div>
+  <div class="scenes" role="group" aria-label="切换鱼缸预览">
+    <button aria-pressed="true" data-scene="0">日常</button><button aria-pressed="false" data-scene="1">雨天</button><button aria-pressed="false" data-scene="2">圣诞</button><button aria-pressed="false" data-scene="3">星夜</button>
+  </div>
+ </div>
+</section>
+</div>
+<section class="wrap block" id="downloads">
+ <div class="heading"><h2>下载中心</h2><span class="tag" id="version">稳定版</span><label class="route">下载线路<select id="route"><option value="0">国内镜像 01</option><option value="1">国内镜像 02</option><option value="2">GitHub 直连</option></select></label></div>
+ <p id="notes" aria-live="polite">正在读取发布清单…</p>
+ <div class="cards">
+  <article>
+    <div class="card-title"><svg><use href="#mobile"/></svg><h3>安卓应用</h3><small>ANDROID</small></div>
+    <p>手绘造鱼、倾斜喂食、查看个体档案，也能为鱼缸备份和升级。</p>
+    <div class="mini"><img src="fish.svg" alt=""><div><strong>棱镜鱼缸 <span class="ver"></span></strong><div>Android 8.0 及以上</div></div></div>
+    <div class="bottom"><a class="button" id="apk" href="https://github.com/leebo/prism-aquarium-releases/releases/latest"><svg><use href="#download-icon"/></svg>下载 APK <small></small></a>
+    <details class="check"><summary>文件校验</summary><code></code><label>选择已下载的 APK 验证<input type="file"></label><output></output></details></div>
+  </article>
+  <article>
+    <div class="card-title"><svg><use href="#chip"/></svg><h3>鱼缸固件</h3><small>ESP32-S3</small></div>
+    <div class="choices"><label>硬件版本<select id="board"><option value="st7789">基础版 · 4 MB</option><option value="n8r8">N8R8 · 语音唤醒</option></select></label>
+    <label>安装方式<select id="kind"><option value="-app.bin">无线升级 OTA</option><option value=".bin">空板 USB 烧录</option><option value="-migration.zip">旧版分区迁移</option></select></label></div>
+    <p id="warning" aria-live="polite"></p>
+    <div class="bottom"><a class="button outline" id="firmware" href="https://github.com/leebo/prism-aquarium-releases/releases/latest"><svg><use href="#download-icon"/></svg><span>下载固件</span> <small></small></a>
+    <details class="check"><summary>文件校验</summary><code></code><label>选择已下载的固件验证<input type="file"></label><output></output></details></div>
+  </article>
+ </div>
+ <div class="footnote"><span id="trust">正在验证签名</span><a href="https://github.com/leebo/prism-aquarium-releases/releases">历史版本 ↗</a></div>
+</section>
+<section class="wrap block" id="wiring">
+ <div class="eyebrow">HARDWARE &nbsp; / &nbsp; GPIO</div>
+ <h2>接好线，就能开缸。</h2>
+ <p>以下是默认信号线。2.3 起可以在鱼缸热点里改引脚，无需重新编译。请先断电，按模块规格连接电源和地。</p>
+ <div class="wiregrid">
+  <div><h3>屏幕 <small>ST7789</small></h3><dl><dt>SCL / SCK</dt><dd>12</dd><dt>SDA / MOSI</dt><dd>11</dd><dt>CS</dt><dd>10</dd><dt>DC / A0</dt><dd>9</dd><dt>RST / RES</dt><dd>8</dd></dl></div>
+  <div><h3>麦克风 <small>INMP441</small></h3><dl><dt>SCK / BCLK</dt><dd>15</dd><dt>WS / LRCLK</dt><dd>16</dd><dt>SD</dt><dd>17</dd><dt>说话键（可选）</dt><dd>7</dd></dl><p>L/R 默认接地，选择左声道。</p></div>
+  <div><h3>功放 <small>MAX98357A</small></h3><dl><dt>BCLK</dt><dd>4</dd><dt>LRC / WS</dt><dd>5</dd><dt>DIN</dt><dd>6</dd></dl><p>扬声器接 SPK+ 和 SPK−，两端均不接地。</p></div>
+ </div>
+ <ol class="steps">
+  <li><strong>连接设置热点</strong>鱼缸运行时长按 BOOT 两秒。用手机连接屏幕上的临时 Wi-Fi。</li>
+  <li><strong>修改接线</strong>在手机浏览器打开 <code>192.168.4.1/pins</code>，填写实际 GPIO。保存后断电改线。</li>
+  <li><strong>试用后确认</strong>重新上电，看到测试画面后 90 秒内短按 BOOT 保存。未确认会自动恢复原配置。</li>
+ </ol>
+</section>
+<section class="wrap block" id="faq">
+ <h2>常见问题</h2>
+ <details><summary>第一次使用，应该下哪个固件？</summary><p>先核对模组和屏幕。本项目使用 ESP32-S3 与 240 × 240 的 SPI ST7789。基础版适用 4 MB Flash；语音唤醒版使用 N8R8。新空板选 USB 完整镜像，从地址 0x0 写入。已有鱼缸不能直接用空板镜像保留存档。</p></details>
+ <details><summary>已经安装了旧版，怎么升级？</summary><p>先用同签名 APK 覆盖安装。已有双分区的 2.0 及以上鱼缸，在同一 Wi-Fi 打开「设备、备份与升级 → 在线更新应用与固件」。先备份再确认上传，保持应用前台和供电。1.8 及更早的单分区版本需要 USB 迁移，先备份 NVS，再按压缩包中的说明操作。</p></details>
+ <details><summary>初次接线屏幕不亮，怎么看热点密码？</summary><p>连接开发板的串口，用 115200 波特率打开串口监视器。运行 2.3 或更高固件时，长按 BOOT 两秒，串口会给出临时 Wi-Fi 名称和密码。连接后进入接线设置。请不要公开串口日志。</p></details>
+ <details><summary>网络太慢，或镜像还没同步怎么办？</summary><p>在下载中心切换线路。镜像 01 为 gh-proxy.com，镜像 02 为 ghproxy.net。下载后展开「文件校验」，选择文件进行本地 SHA-256 比对，文件不会上传。校验失败时请换线路重新下载。App 里也能切换至 GitHub 直连。</p></details>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#"><img src="fish.svg" alt="">棱镜鱼缸</a><span>PRISM AQUARIUM</span><a href="#">回到顶部 ↑</a></footer>
+</body></html>
