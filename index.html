@@ -19,7 +19,7 @@
 </svg>
 <header><nav class="wrap">
 <a class="brand" href="#"><img src="fish.svg" alt="">棱镜鱼缸</a>
-<div class="menu"><a href="#downloads">下载中心</a><a href="#wiring">接线指南</a><a href="#faq">常见问题</a></div>
+<div class="menu"><a href="#downloads">下载中心</a><a href="#wiring">接线指南</a><a href="#demo">应用演示</a><a href="#changes">更新记录</a><a href="#faq">常见问题</a></div>
 <a href="https://github.com/leebo/prism-aquarium-releases/releases" class="git">GitHub <span>↗</span></a>
 </nav></header>
 <main>
@@ -29,7 +29,7 @@
   <div class="eyebrow"><i></i> PRISM AQUARIUM <b>/</b> ESP32-S3</div>
   <h1>把一片海，<br>放在<span>桌上。</span></h1>
   <p>一块小屏，一枚棱镜，和一群有自己性格的像素鱼。<br class="wide">在手机上画一条鱼，放进缸里，倾斜手机撒下鱼粮。</p>
-  <div class="actions"><a class="button" href="#downloads"><svg><use href="#download-icon"/></svg>下载应用与固件</a><a href="#wiring">查看接线 <svg><use href="#arrow"/></svg></a></div>
+  <div class="actions"><a class="button" href="#downloads"><svg><use href="#download-icon"/></svg>下载应用与固件</a><a href="#demo">体验应用 <svg><use href="#arrow"/></svg></a></div>
  </div>
  <div class="exhibit">
   <div class="grid"></div><div class="ripple"></div>
@@ -51,39 +51,85 @@
     <div class="card-title"><svg><use href="#mobile"/></svg><h3>安卓应用</h3><small>ANDROID</small></div>
     <p>手绘造鱼、倾斜喂食、查看个体档案，也能为鱼缸备份和升级。</p>
     <div class="mini"><img src="fish.svg" alt=""><div><strong>棱镜鱼缸 <span class="ver"></span></strong><div>Android 8.0 及以上</div></div></div>
+    <a href="#demo" class="try">查看安卓操作演示 →</a>
     <div class="bottom"><a class="button" id="apk" href="https://github.com/leebo/prism-aquarium-releases/releases/latest"><svg><use href="#download-icon"/></svg>下载 APK <small></small></a>
     <details class="check"><summary>文件校验</summary><code></code><label>选择已下载的 APK 验证<input type="file"></label><output></output></details></div>
   </article>
   <article>
     <div class="card-title"><svg><use href="#chip"/></svg><h3>鱼缸固件</h3><small>ESP32-S3</small></div>
-    <div class="choices"><label>硬件版本<select id="board"><option value="st7789">基础版 · 4 MB</option><option value="n8r8">N8R8 · 语音唤醒</option></select></label>
+    <div class="choices"><label>硬件版本<select id="board"><option value="">请选择板型</option><option value="st7789">基础版 · 4 MB</option><option value="n8r8">N8R8 · 语音唤醒</option></select></label>
     <label>安装方式<select id="kind"><option value="-app.bin">无线升级 OTA</option><option value=".bin">空板 USB 烧录</option><option value="-migration.zip">旧版分区迁移</option></select></label></div>
+    <div id="suggestion" aria-live="polite"></div>
     <p id="warning" aria-live="polite"></p>
-    <div class="bottom"><a class="button outline" id="firmware" href="https://github.com/leebo/prism-aquarium-releases/releases/latest"><svg><use href="#download-icon"/></svg><span>下载固件</span> <small></small></a>
+    <div class="bottom"><a class="button outline" id="firmware" aria-disabled="true"><svg><use href="#download-icon"/></svg><span>下载固件</span> <small></small></a>
     <details class="check"><summary>文件校验</summary><code></code><label>选择已下载的固件验证<input type="file"></label><output></output></details></div>
   </article>
  </div>
  <div class="footnote"><span id="trust">正在验证签名</span><a href="https://github.com/leebo/prism-aquarium-releases/releases">历史版本 ↗</a></div>
 </section>
+<section class="wrap block walkthrough" id="demo">
+ <div class="walk-copy">
+  <div class="eyebrow">ANDROID &nbsp; / &nbsp; 交互演示</div>
+  <h2>画一条鱼，<br>看它游进海里。</h2>
+  <p>点选步骤，查看安卓应用的实际操作画面。</p>
+  <div id="tour" role="group" aria-label="应用演示步骤">
+   <button data-step="feed" aria-pressed="true"><b>01</b> 靠近喂食</button>
+   <button data-step="studio" aria-pressed="false"><b>02</b> 手绘轮廓</button>
+   <button data-step="choices" aria-pressed="false"><b>03</b> 选一条鱼</button>
+   <button data-step="edit" aria-pressed="false"><b>04</b> 自定义配色</button>
+   <button data-step="save" aria-pressed="false"><b>05</b> 放入鱼缸</button>
+   <button data-step="device" aria-pressed="false"><b>06</b> 管理设备</button>
+  </div>
+  <div class="tour-desc"><p id="explain" aria-live="polite"></p><button id="stepNext">下一步 →</button></div>
+ </div>
+ <div class="phone">
+  <img src="./feed.png" id="screen" alt="安卓端喂食页" loading="lazy" width="1080" height="1920">
+ </div>
+</section>
 <section class="wrap block" id="wiring">
  <div class="eyebrow">HARDWARE &nbsp; / &nbsp; GPIO</div>
  <h2>接好线，就能开缸。</h2>
  <p>以下是默认信号线。2.3 起可以在鱼缸热点里改引脚，无需重新编译。请先断电，按模块规格连接电源和地。</p>
+ <div class="pinbox">
+  <div class="pinhead">
+   <div id="modules" role="group" aria-label="选择接线模块">
+    <button aria-pressed="true">屏幕</button><button aria-pressed="false">麦克风</button><button aria-pressed="false">功放</button>
+   </div>
+   <button id="resetPins">恢复默认值</button>
+  </div>
+  <div class="legend"><strong id="part"></strong><span>信号对应图</span><strong>ESP32-S3</strong></div>
+  <div id="pins"></div>
+  <p id="pinStatus" role="status"></p>
+  <p class="micro">点选引脚可规划接线。这里展示信号对应关系，实际位置以板上丝印为准。网页不会更改设备，请把选好的编号填入鱼缸热点的接线页。</p>
+ </div>
+ <details class="wiretable"><summary>查看出厂接线表</summary>
  <div class="wiregrid">
   <div><h3>屏幕 <small>ST7789</small></h3><dl><dt>SCL / SCK</dt><dd>12</dd><dt>SDA / MOSI</dt><dd>11</dd><dt>CS</dt><dd>10</dd><dt>DC / A0</dt><dd>9</dd><dt>RST / RES</dt><dd>8</dd></dl></div>
   <div><h3>麦克风 <small>INMP441</small></h3><dl><dt>SCK / BCLK</dt><dd>15</dd><dt>WS / LRCLK</dt><dd>16</dd><dt>SD</dt><dd>17</dd><dt>说话键（可选）</dt><dd>7</dd></dl><p>L/R 默认接地，选择左声道。</p></div>
   <div><h3>功放 <small>MAX98357A</small></h3><dl><dt>BCLK</dt><dd>4</dd><dt>LRC / WS</dt><dd>5</dd><dt>DIN</dt><dd>6</dd></dl><p>扬声器接 SPK+ 和 SPK−，两端均不接地。</p></div>
  </div>
+ </details>
  <ol class="steps">
   <li><strong>连接设置热点</strong>鱼缸运行时长按 BOOT 两秒。用手机连接屏幕上的临时 Wi-Fi。</li>
   <li><strong>修改接线</strong>在手机浏览器打开 <code>192.168.4.1/pins</code>，填写实际 GPIO。保存后断电改线。</li>
   <li><strong>试用后确认</strong>重新上电，看到测试画面后 90 秒内短按 BOOT 保存。未确认会自动恢复原配置。</li>
  </ol>
 </section>
+<section class="wrap block" id="changes">
+ <div class="eyebrow">CHANGELOG &nbsp; / &nbsp; 更新记录</div>
+ <h2>鱼缸成长记</h2>
+ <ol class="timeline">
+  <li data-version="2.4"><a href="https://github.com/leebo/prism-aquarium-releases/releases/tag/v2.4">v2.4 ↗</a><div><strong>掌上鱼缸</strong><p>手机同步鱼群、天气与主题。新增成长曲线、重力撒粮、投喂触感和稀有鱼登场动画。</p></div></li>
+  <li><a href="https://github.com/leebo/prism-aquarium-releases/releases/tag/v2.3">v2.3 ↗</a><div><strong>可配置接线</strong><p>在热点页修改屏幕、功放和麦克风引脚。试运行 90 秒，未确认自动回退。</p></div></li>
+  <li><a href="https://github.com/leebo/prism-aquarium-releases/releases/tag/v2.2">v2.2 ↗</a><div><strong>慢速网络支持</strong><p>更换备用镜像，延长下载等待时间，增加手动取消。</p></div></li>
+  <li><a href="https://github.com/leebo/prism-aquarium-releases/releases/tag/v2.1">v2.1 ↗</a><div><strong>无线更新</strong><p>安卓应用和鱼缸固件支持在线检查与签名验证。</p></div></li>
+ </ol>
+</section>
 <section class="wrap block" id="faq">
  <h2>常见问题</h2>
  <details><summary>第一次使用，应该下哪个固件？</summary><p>先核对模组和屏幕。本项目使用 ESP32-S3 与 240 × 240 的 SPI ST7789。基础版适用 4 MB Flash；语音唤醒版使用 N8R8。新空板选 USB 完整镜像，从地址 0x0 写入。已有鱼缸不能直接用空板镜像保留存档。</p></details>
- <details><summary>已经安装了旧版，怎么升级？</summary><p>先用同签名 APK 覆盖安装。已有双分区的 2.0 及以上鱼缸，在同一 Wi-Fi 打开「设备、备份与升级 → 在线更新应用与固件」。先备份再确认上传，保持应用前台和供电。1.8 及更早的单分区版本需要 USB 迁移，先备份 NVS，再按压缩包中的说明操作。</p></details>
+ <details><summary>已经安装了旧版，怎么升级？</summary><p>先用同签名 APK 覆盖安装。已有双分区的 2.0 及以上鱼缸，在同一 Wi-Fi 打开「设备 → 在线更新应用与固件」。先备份再确认上传，保持应用前台和供电。1.8 及更早的单分区版本需要 USB 迁移，先备份 NVS，再按压缩包中的说明操作。</p></details>
+ <details><summary>手机看到的是鱼缸里的鱼吗？</summary><p>App 和固件都升级到 2.4 后，在同一局域网绑定鱼缸。喂食页出现「已同步」时，手机根据设备的数据绘制鱼群、鱼粮、天气与主题。显示「鱼缸预览」时是本地动画。实际喂食还需要打开蓝牙并靠近设备。</p></details>
  <details><summary>初次接线屏幕不亮，怎么看热点密码？</summary><p>连接开发板的串口，用 115200 波特率打开串口监视器。运行 2.3 或更高固件时，长按 BOOT 两秒，串口会给出临时 Wi-Fi 名称和密码。连接后进入接线设置。请不要公开串口日志。</p></details>
  <details><summary>网络太慢，或镜像还没同步怎么办？</summary><p>在下载中心切换线路。镜像 01 为 gh-proxy.com，镜像 02 为 ghproxy.net。下载后展开「文件校验」，选择文件进行本地 SHA-256 比对，文件不会上传。校验失败时请换线路重新下载。App 里也能切换至 GitHub 直连。</p></details>
 </section>

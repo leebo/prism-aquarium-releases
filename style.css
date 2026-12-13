@@ -122,3 +122,57 @@ footer a:last-child{margin-left:auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 
 .intro p{text-wrap:balance}
+/* Interactive Android guide, signal planner and release history */
+.try,#suggestion,#stepNext,#resetPins,.timeline a{color:var(--aqua);font-size:14px}
+#suggestion{line-height:1.5}
+#firmware[aria-disabled=true]{color:var(--soft);background:#172a31;border-color:#213b44;cursor:default;transform:none}
+.walkthrough{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:radial-gradient(ellipse 39% 46% at 75% 50%,#134e5773,transparent)}
+.walk-copy{max-width:490px}
+.walk-copy h2,#changes h2{margin:16px 0}
+.walk-copy h2{font-size:clamp(36px,3.8vw,56px)}
+#tour{margin:24px 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#tour button,#modules button{background:#0b2029;border-radius:12px;color:#bad1d5;border:1px solid #25424b;padding:12px 16px;text-align:left}
+#tour button b{font:13px var(--mono);margin-right:9px;color:#739699}
+#tour button[aria-pressed=true],#modules button[aria-pressed=true]{color:var(--aqua);background:#113837;border-color:#428e81}
+#tour button[aria-pressed=true] b{color:inherit}
+.tour-desc{min-height:118px;margin-top:20px}
+#stepNext,#resetPins{padding:8px 0;border:none;background:transparent;font-weight:600}
+.phone{margin:auto;max-width:296px;padding:6px;border-radius:32px;background:linear-gradient(146deg,#42827e,#0d252f 47%,#37616c);box-shadow:0 18px 52px #0006}
+.phone img{width:100%;height:auto;display:block;border-radius:26px}
+.pinbox{margin-top:26px;padding:clamp(15px,3vw,36px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(125deg,#0d242e,#09161e)}
+.pinhead,.legend,#modules,#pins label{display:flex;align-items:center;justify-content:space-between}
+#modules{gap:6px}
+#modules button{font-size:15px;padding:8px 20px}
+.legend{font:14px var(--mono);margin:25px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+.legend strong{font:600 17px var(--mono)}
+.legend span,.pinbox .micro{color:var(--soft);font-size:13px}
+#pins{padding-bottom:10px}
+#pins label{gap:18px;padding:6px 0;font:15px var(--mono)}
+#pins span{min-width:110px}
+#pins select{min-width:126px;line-height:1.3}
+#pins i{flex:1;height:2px;background:currentColor;position:relative}
+#pins i:before,#pins i:after{content:'';position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+#pins i:after{right:0}
+#pins .off i{opacity:.28;background:transparent;border-top:2px dashed currentColor}
+#pinStatus{font-size:15px;margin:10px 0;color:var(--aqua)}
+#pinStatus.error{color:#ffb88a}
+.wiretable{margin:20px 0 32px;padding:14px 0;border-bottom:1px solid var(--line)}
+.timeline{margin:28px 0 0;padding:0 0 0 8px;list-style:none}
+.timeline li{display:flex;gap:clamp(14px,4vw,55px);position:relative;padding:0 0 30px 26px;border-left:1px solid #305057}
+.timeline li:before{content:'';position:absolute;background:#406470;top:7px;left:-5px;width:9px;height:9px;border-radius:50%}
+.timeline li:first-child:before{background:var(--aqua);box-shadow:0 0 12px #62eab6}
+.timeline li:last-child{border-color:transparent;padding-bottom:0}
+.timeline p{font-size:15px;margin-top:4px}
+.timeline a{flex-shrink:0;white-space:nowrap;font:16px/1.65 var(--mono)}
+@media(max-width:970px){.menu{gap:16px}.menu a:last-child{display:none}#tour button{padding:11px;font-size:15px}.phone{width:82%}}
+@media(max-width:760px){
+ .menu a:nth-child(n+3){display:none}.walkthrough{grid-template-columns:100%;gap:20px}.walk-copy{max-width:none}
+ .walk-copy h2 br{display:none}.walk-copy h2{font-size:26px}
+ .walk-copy .eyebrow{justify-content:flex-start}.walk-copy p{font-size:14px}.tour-desc{min-height:100px;margin-top:12px}
+ #tour{margin:15px 0 0;gap:7px}#tour button{font-size:14px;padding:9px 6px;text-align:center}
+ #tour button b{margin-right:3px}.phone{max-width:244px}
+ #modules button{padding:9px 12px;font-size:14px}.pinhead{flex-wrap:wrap;gap:4px}
+ #resetPins{font-size:13px}.legend span{display:none}.legend strong{font-size:15px}
+ #pins label{gap:10px;font-size:12px}#pins span{min-width:82px}#pins select{min-width:96px;padding:9px 6px;font-size:13px}
+ .timeline li{padding-left:14px}.timeline a,.timeline p{font-size:14px}
+}
